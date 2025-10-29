@@ -1,0 +1,80 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+public class StudentRegistrationForm extends JFrame {
+    JTextField nameField;
+    JRadioButton male, female;
+    JCheckBox apple, samsung, redmi, oneplus;
+    JComboBox<String> colorBox;
+    JButton saveButton;
+    public StudentRegistrationForm() {
+        setTitle("Register");
+        setSize(400, 300);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new GridLayout(6, 2, 5, 5));
+        JLabel nameLabel = new JLabel("Name:");
+        nameField = new JTextField(15);
+        JLabel genderLabel = new JLabel("Gender:");
+        male = new JRadioButton("Male");
+        female = new JRadioButton("Female");
+        ButtonGroup genderGroup = new ButtonGroup();
+        genderGroup.add(male);
+        genderGroup.add(female);
+        JPanel genderPanel = new JPanel();
+        genderPanel.add(male);
+        genderPanel.add(female);
+        JLabel modelLabel = new JLabel("Model:");
+        apple = new JCheckBox("Apple");
+        samsung = new JCheckBox("Samsung");
+        redmi = new JCheckBox("Redmi");
+        oneplus = new JCheckBox("OnePlus");
+        JPanel modelPanel = new JPanel();
+        modelPanel.add(apple);
+        modelPanel.add(samsung);
+        modelPanel.add(redmi);
+        modelPanel.add(oneplus);
+        JLabel colorLabel = new JLabel("Color:");
+        String[] colors = {"Black", "White", "Red", "Blue"};
+        colorBox = new JComboBox<>(colors);
+        saveButton = new JButton("Save");
+        add(nameLabel);
+        add(nameField);
+        add(genderLabel);
+        add(genderPanel);
+        add(modelLabel);
+        add(modelPanel);
+        add(colorLabel);
+        add(colorBox);
+        add(new JLabel(""));
+        add(saveButton);
+        saveButton.addActionListener(e -> showDisplayFrame());
+        setVisible(true);
+    }
+    void showDisplayFrame() {
+        String name = nameField.getText();
+        String gender = male.isSelected() ? "Male" : (female.isSelected() ? "Female" : "Not selected");
+        StringBuilder models = new StringBuilder();
+        if (apple.isSelected()) models.append("Apple, ");
+        if (samsung.isSelected()) models.append("Samsung, ");
+        if (redmi.isSelected()) models.append("Redmi, ");
+        if (oneplus.isSelected()) models.append("OnePlus, ");
+        if (models.length() > 0) models.setLength(models.length() - 2);
+        String color = (String) colorBox.getSelectedItem();
+        String displayText = "Name: " + name + "\nGender: " + gender + "\nModel: " + models + "\nColor: " + color;
+        JFrame displayFrame = new JFrame("Display");
+        JTextArea textArea = new JTextArea(displayText);
+        textArea.setEditable(false);
+        textArea.setFont(new Font("Arial", Font.PLAIN, 14));
+        JButton okButton = new JButton("OK");
+        okButton.addActionListener(ev -> displayFrame.dispose());
+        displayFrame.setLayout(new BorderLayout());
+        displayFrame.add(textArea, BorderLayout.CENTER);
+        displayFrame.add(okButton, BorderLayout.SOUTH);
+        displayFrame.setSize(300, 200);
+        displayFrame.setLocationRelativeTo(null);
+        displayFrame.setVisible(true);
+    }
+    public static void main(String[] args) {
+        new StudentRegistrationForm();
+    }
+}
